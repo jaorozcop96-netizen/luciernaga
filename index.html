@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luciérnaga · videojuego 2D</title>
+<meta name="description" content="Portafolio de Luciérnaga, un juego 2D de aventura y esquiva hecho en Unity: mecánicas, narrativa, galería, video, proceso de diseño y descarga de la demo.">
+<link rel="icon" href="img/ambar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="img/ambar.webp" alt="" width="28" height="28">Luciérnaga</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Principal">
+    <a href="#juego">El juego</a>
+    <a href="#galeria">Galería</a>
+    <a href="#video">Video</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#equipo">Equipo</a>
+    <a class="nav-cta" href="#descargar">Descargar</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="capas" aria-hidden="true">
+    <img class="capa" data-v="0.05" src="img/cielo.webp" alt="">
+    <img class="capa" data-v="0.12" src="img/parque.webp" alt="">
+    <img class="capa" data-v="0.18" src="img/farola.webp" alt="">
+    <img class="capa brillo" data-v="0.18" src="img/luz.webp" alt="">
+    <img class="capa" data-v="0.24" src="img/arbusto.webp" alt="">
+    <img class="capa" data-v="0.34" src="img/hojas.webp" alt="">
+  </div>
+  <canvas id="luces" aria-hidden="true"></canvas>
+  <div class="hero-texto">
+    <h1><img src="img/titulo.webp" alt="Luciérnaga" width="1100" height="320"></h1>
+    <p>Una pequeña luciérnaga busca formar parte de una luz más grande. Cruza el arbusto, junta ámbar y llega hasta la farola.</p>
+    <div class="botones">
+      <a class="btn principal" href="#descargar">Jugar la demo</a>
+      <a class="btn" href="#video">Ver el video</a>
+    </div>
+    <p class="datos">Juego 2D · Windows · teclado · hecho en Unity · 10 niveles</p>
+  </div>
+</section>
+
+<main id="principal">
+
+<section id="juego" class="bloque aparece">
+  <h2>El juego</h2>
+  <p class="entrada">Aventura y esquiva con vuelo libre en niveles cortos. Tu luz es a la vez tu vida y el recurso que administras.</p>
+
+  <div class="tres">
+    <article class="tarjeta">
+      <h3>Narrativa</h3>
+      <p>El juego empieza en un parque de noche con la farola apagada. La cámara entra en un arbusto que, a escala de luciérnaga, es un bosque. Al final del recorrido la protagonista enciende la farola. El tema es la pertenencia: la luz propia crece al compartirla.</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Público objetivo</h3>
+      <p>Jugadores casuales de 20 a 40 años que buscan sesiones cortas, de 20 a 40 minutos, con un reto moderado y sin necesidad de experiencia previa.</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Estilo</h3>
+      <p>Cartoon nocturno en azules y verdes profundos. El ámbar es el color cálido que guía la mirada hacia lo que importa.</p>
+    </article>
+  </div>
+
+  <h3 class="sub">Mecánicas</h3>
+  <ul class="mecanicas">
+    <li><b>Vuela</b> en cualquier dirección con <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o las flechas. Si sueltas las teclas, la gravedad te hace caer.</li>
+    <li><b>Cuida tu luz:</b> empiezas con 1 punto y el máximo es 5. Cada golpe te quita uno.</li>
+    <li><b>Junta ámbar:</b> suma puntos y recupera luz. Llegar rápido a la meta da ámbar extra.</li>
+    <li><b>Pausa</b> con <kbd>Esc</kbd> para releer la ayuda, reiniciar o volver al menú.</li>
+  </ul>
+
+  <h3 class="sub">Prueba la luz</h3>
+  <div class="medidor tarjeta">
+    <p id="luz-estado" role="status">Luz: 1 de 5. Recoge ámbar o recibe un golpe.</p>
+    <div class="puntos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="botones">
+      <button class="btn principal" id="mas">Recoger ámbar</button>
+      <button class="btn" id="menos">Recibir un golpe</button>
+    </div>
+  </div>
+
+  <h3 class="sub">Peligros del arbusto</h3>
+  <div class="peligros">
+    <figure><img loading="lazy" src="img/plantas.webp" alt="Planta carnívora en reposo y atacando"><figcaption><b>Plantas carnívoras.</b> Estiran el cuello y atacan; al replegarse puedes pasar.</figcaption></figure>
+    <figure><img loading="lazy" src="img/telaranas.webp" alt="Telaraña entre dos ramas con ámbar en el centro"><figcaption><b>Telarañas.</b> Te frenan y pueden llamar a la araña.</figcaption></figure>
+    <figure><img loading="lazy" src="img/g_arana.webp" alt="La araña persiguiendo a la luciérnaga entre las ramas"><figcaption><b>Araña.</b> Trepa por las superficies y avisa en rojo antes de saltar.</figcaption></figure>
+    <figure><img loading="lazy" src="img/hongos.webp" alt="Comparación de la vista normal y con el efecto de las esporas"><figcaption><b>Hongos de esporas.</b> Tiñen y retuercen la vista unos segundos.</figcaption></figure>
+    <figure><img loading="lazy" src="img/resina.webp" alt="Gota de resina cayendo y luciérnaga pegada al suelo"><figcaption><b>Resina.</b> La gota te tumba y te pega al suelo un momento.</figcaption></figure>
+    <figure><img loading="lazy" src="img/luz_ambar.webp" alt="Barra del juego con la luz, el bonus de tiempo y el ámbar señalados"><figcaption><b>Lee la barra.</b> Luz, bonus de tiempo y ámbar siempre a la vista.</figcaption></figure>
+  </div>
+</section>
+
+<section id="galeria" class="bloque aparece">
+  <h2>Galería</h2>
+  <p class="entrada">Capturas de la demo actual. Selecciona una para ampliarla.</p>
+  <ul class="galeria">
+    <li><button><img loading="lazy" src="img/g_menu.webp" alt="Menú principal con el parque de noche"></button></li>
+    <li><button><img loading="lazy" src="img/g_nivel1.webp" alt="Primer nivel: pinchos, ramas y ámbar"></button></li>
+    <li><button><img loading="lazy" src="img/g_plantas.webp" alt="Nivel con plantas carnívoras"></button></li>
+    <li><button><img loading="lazy" src="img/g_telaranas.webp" alt="Nivel con telarañas"></button></li>
+    <li><button><img loading="lazy" src="img/g_hongos.webp" alt="Efecto de las esporas deformando la vista"></button></li>
+    <li><button><img loading="lazy" src="img/g_resina.webp" alt="Nivel con grietas de resina"></button></li>
+    <li><button><img loading="lazy" src="img/g_todo.webp" alt="Nivel avanzado con todos los obstáculos"></button></li>
+    <li><button><img loading="lazy" src="img/g_victoria.webp" alt="Panel de nivel superado con el botón Encender la farola"></button></li>
+    <li><button><img loading="lazy" src="img/g_farola.webp" alt="Final: la farola encendida en el parque"></button></li>
+  </ul>
+  <dialog id="visor" aria-label="Captura ampliada">
+    <img alt="">
+    <p></p>
+    <div class="botones">
+      <button class="btn" data-paso="-1">Anterior</button>
+      <button class="btn" data-paso="1">Siguiente</button>
+      <button class="btn principal" data-cerrar>Cerrar</button>
+    </div>
+  </dialog>
+</section>
+
+<section id="video" class="bloque aparece">
+  <h2>Video de presentación</h2>
+  <p class="entrada">En inglés, con subtítulos incrustados: demostración del juego, hallazgos de usabilidad y decisiones de diseño (4 min 45 s).</p>
+  <video controls preload="metadata" poster="img/g_menu.webp" playsinline>
+    <source src="video/presentacion-en.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el video. <a href="video/presentacion-en.mp4">Descárgalo aquí</a>.
+  </video>
+</section>
+
+<section id="proceso" class="bloque aparece">
+  <h2>Proceso de desarrollo</h2>
+  <p class="entrada">Del primer boceto a la demo mejorada, en iteraciones guiadas por pruebas con usuarios.</p>
+  <ol class="linea">
+    <li>
+      <h3>1. Ideación y propuesta</h3>
+      <p>Premisa, referentes de atmósfera (Inside, Little Nightmares, Ori y Hollow Knight) y mecánicas definidas con el marco MDA (mecánicas, dinámicas y estéticas).</p>
+    </li>
+    <li>
+      <h3>2. Prototipo y prueba de usabilidad</h3>
+      <p>Cinco niveles evaluados con las 10 heurísticas de Nielsen y una prueba con 5 usuarios. Entender el juego y divertirse puntuaron 4,8 de 5; la justicia de la araña, solo 3,2. Además, el ámbar no se entendía como puntaje.</p>
+    </li>
+    <li>
+      <h3>3. Una araña más justa</h3>
+      <p>Pasó de atravesar las ramas a moverse por las superficies, con aviso antes de saltar y vista de perfil.</p>
+      <details><summary>Ver antes y después</summary><img loading="lazy" src="img/fig1.webp" alt="Araña cenital antes y araña de perfil sobre las ramas después"></details>
+    </li>
+    <li>
+      <h3>4. Contenido nuevo</h3>
+      <p>De 5 a 10 niveles, con hongos de esporas y gotas de resina, cada uno presentado con su tutorial antes de mezclarlos.</p>
+      <details><summary>Ver los niveles nuevos</summary><img loading="lazy" src="img/fig5.webp" alt="Mosaico de los niveles 6 a 10"></details>
+    </li>
+    <li>
+      <h3>5. Ayuda y control</h3>
+      <p>Menú de pausa con ayuda reabrible y una tarjeta que explica la luz y el ámbar.</p>
+      <details><summary>Ver el menú de pausa y la tarjeta</summary><img loading="lazy" src="img/fig7.webp" alt="Menú de pausa"><img loading="lazy" src="img/fig8.webp" alt="Antes sin explicación del ámbar y después con la tarjeta Luz y ámbar"></details>
+    </li>
+    <li>
+      <h3>6. Siguiente iteración</h3>
+      <p>Menos pinchos en los primeros niveles, aviso en el borde cuando entra la araña, remapeo de teclas y nuevos escenarios.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="equipo" class="bloque aparece">
+  <h2>Equipo de desarrollo</h2>
+  <article class="persona tarjeta">
+    <img src="img/luciernaga.webp" alt="" width="120" height="180">
+    <div>
+      <h3>Jorge Alfredo Orozco Puello</h3>
+      <p>Diseño de juego, dirección de arte, niveles, pruebas y documentación. Ingeniería Multimedia, UNAD · Diseño Interactivo (213030A), grupo 2204.</p>
+      <p class="nota">Proyecto desarrollado de forma individual en su fase final. Tutor: Andrés Leonardo Durán Vivas.</p>
+    </div>
+  </article>
+</section>
+
+<section id="descargar" class="bloque aparece descarga">
+  <h2>Descarga la demo</h2>
+  <p class="entrada">Windows 10 u 11 de 64 bits · 88 MB · no necesita instalación.</p>
+  <ol>
+    <li>Descarga el archivo y descomprímelo completo.</li>
+    <li>Abre <b>Luciernaga.exe</b>.</li>
+    <li>Juega con teclado. <kbd>Esc</kbd> pausa y <kbd>F11</kbd> cambia entre ventana y pantalla completa.</li>
+  </ol>
+  <a class="btn principal grande" href="https://github.com/jaorozcop96-netizen/luciernaga/releases/latest/download/Luciernaga_portable.zip">Descargar para Windows</a>
+  <p class="nota">Si Windows muestra un aviso de aplicación desconocida, es porque el ejecutable de este proyecto estudiantil no está firmado. En un celular puedes ver el video y la galería; para jugar necesitas un computador.</p>
+</section>
+</main>
+
+<footer>
+  <p>Luciérnaga · proyecto académico de Diseño Interactivo, UNAD, 2026.</p>
+  <a href="#inicio">Volver arriba</a>
+</footer>
+<script src="sitio.js"></script>
+</body>
+</html>
